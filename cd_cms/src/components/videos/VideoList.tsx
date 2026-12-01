@@ -1,4 +1,4 @@
-import { Box, Button, Center, Flex, Link, Spinner, Tag, Text, VStack, Wrap, WrapItem } from '@chakra-ui/react';
+import { Box, Button, Center, Flex, Spinner, Tag, Text, VStack, Wrap, WrapItem, useToast } from '@chakra-ui/react';
 import { EnrichedVideo, publicVideoUrl } from '../../api/videos';
 
 export function VideoList({
@@ -10,6 +10,17 @@ export function VideoList({
   isLoading?: boolean;
   onEdit: (video: EnrichedVideo) => void;
 }) {
+  const toast = useToast();
+
+  const copyLink = async (guid: string) => {
+    try {
+      await navigator.clipboard.writeText(publicVideoUrl(guid));
+      toast({ title: 'Link copied', status: 'success', duration: 2000 });
+    } catch (_error) {
+      toast({ title: 'Could not copy link', status: 'error', duration: 3000 });
+    }
+  };
+
   if (isLoading) {
     return (
       <Center py={10}>
@@ -58,10 +69,10 @@ export function VideoList({
                 </Wrap>
               )}
             </Box>
-            <Flex gap={4} alignItems="center" flexShrink={0}>
-              <Link href={publicVideoUrl(video.guid)} isExternal color="blue.600" fontSize="sm">
-                View on site
-              </Link>
+            <Flex gap={2} alignItems="center" flexShrink={0}>
+              <Button variant="ghost" onClick={() => copyLink(video.guid)}>
+                Copy link
+              </Button>
               <Button colorScheme="blue" variant="outline" onClick={() => onEdit(video)}>
                 Edit
               </Button>
