@@ -53,13 +53,22 @@ type FragmentMetaPayload = {
   attributes: {
     person: { id: string; name: string } | null;
     country: { id: string; name: string } | null;
-    tags: { names: { languageCode: string; name: string }[] }[];
+    tags: FragmentTag[];
   };
 };
 
+type FragmentTag = { names: { languageCode: string; name: string }[] };
+
 // The public free-browsing page only lists fragments carrying this tag.
-const isFreeBrowsingTag = (tag: FragmentMetaPayload['attributes']['tags'][number]): boolean =>
-  tag.names.some((name) => name.languageCode === 'EN' && name.name.toLowerCase() === 'free browsing');
+const FREE_BROWSING_TAG = 'free browsing';
+const TAG_LANGUAGE_CODE = 'EN';
+
+const hasTag = (tags: FragmentTag[], tagName: string): boolean =>
+  tags.some((tag) =>
+    tag.names.some(
+      (name) => name.languageCode === TAG_LANGUAGE_CODE && name.name.toLowerCase() === tagName.toLowerCase(),
+    ),
+  );
 
 export const videosApi = {
   async getVideos(): Promise<Video[]> {
@@ -82,7 +91,7 @@ export const videosApi = {
         personId: fragment.attributes.person?.id ?? null,
         personName: fragment.attributes.person?.name ?? null,
         country: fragment.attributes.country?.name ?? null,
-        inFreeBrowsing: (fragment.attributes.tags ?? []).some(isFreeBrowsingTag),
+        inFreeBrowsing: hasTag(fragment.attributes.tags ?? [], FREE_BROWSING_TAG),
       });
     }
     return map;
