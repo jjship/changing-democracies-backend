@@ -47,9 +47,10 @@ export const parseVideo = (video: BunnyVideoPayload): Video => ({
   captions: (video.captions ?? []).filter((caption) => !caption.srclang.endsWith('-auto')),
 });
 
+// Fragment id is the Bunny video guid.
 type FragmentMetaPayload = {
+  id: string;
   attributes: {
-    playerUrl: string;
     person: { id: string; name: string } | null;
     country: { id: string; name: string } | null;
     tags: { names: { languageCode: string; name: string }[] }[];
@@ -59,12 +60,6 @@ type FragmentMetaPayload = {
 // The public free-browsing page only lists fragments carrying this tag.
 const isFreeBrowsingTag = (tag: FragmentMetaPayload['attributes']['tags'][number]): boolean =>
   tag.names.some((name) => name.languageCode === 'EN' && name.name.toLowerCase() === 'free browsing');
-
-// playerUrl looks like https://iframe.mediadelivery.net/embed/{libraryId}/{guid}?...
-const guidFromPlayerUrl = (playerUrl: string): string | undefined => {
-  const base = playerUrl.split('?')[0] ?? '';
-  return base.split('/').pop() || undefined;
-};
 
 export const videosApi = {
   async getVideos(): Promise<Video[]> {
@@ -83,9 +78,7 @@ export const videosApi = {
     });
     const map = new Map<string, VideoMeta>();
     for (const fragment of data) {
-      const guid = guidFromPlayerUrl(fragment.attributes.playerUrl);
-      if (!guid) continue;
-      map.set(guid, {
+      map.set(fragment.id, {
         personId: fragment.attributes.person?.id ?? null,
         personName: fragment.attributes.person?.name ?? null,
         country: fragment.attributes.country?.name ?? null,
