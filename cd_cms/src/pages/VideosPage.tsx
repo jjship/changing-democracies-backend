@@ -4,7 +4,7 @@ import { EnrichedVideo, VideoMeta, videosApi } from '../api/videos';
 import { VideoList } from '../components/videos/VideoList';
 import { VideoForm } from '../components/videos/VideoForm';
 
-const EMPTY_META: VideoMeta = { personId: null, personName: null, country: null, inFreeBrowsing: false };
+const EMPTY_META: VideoMeta = { personId: null, personName: null, country: null };
 
 export function VideosPage() {
   const [videos, setVideos] = useState<EnrichedVideo[]>([]);
@@ -20,12 +20,19 @@ export function VideosPage() {
     let ignore = false;
     const loadVideos = async () => {
       try {
-        const [vids, meta] = await Promise.all([
+        const [vids, meta, freeBrowsingIds] = await Promise.all([
           videosApi.getVideos(),
           videosApi.getVideoMeta().catch(() => new Map<string, VideoMeta>()),
+          videosApi.getFreeBrowsingIds().catch(() => new Set<string>()),
         ]);
         if (ignore) return;
-        setVideos(vids.map((video) => ({ ...video, ...(meta.get(video.guid) ?? EMPTY_META) })));
+        setVideos(
+          vids.map((video) => ({
+            ...video,
+            ...(meta.get(video.guid) ?? EMPTY_META),
+            inFreeBrowsing: freeBrowsingIds.has(video.guid),
+          })),
+        );
       } catch (_error) {
         if (!ignore) toast({ title: 'Error loading videos, please try again', status: 'error', duration: 3000 });
       } finally {

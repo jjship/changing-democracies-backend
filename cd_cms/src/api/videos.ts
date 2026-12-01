@@ -1,5 +1,5 @@
 import { cdApiRequest, NotFoundError } from './cdApi';
-import { Tag } from './tags';
+import { tagsApi } from './tags';
 
 export type Caption = {
   srclang: string;
@@ -26,10 +26,9 @@ export type VideoMeta = {
   personId: string | null;
   personName: string | null;
   country: string | null;
-  inFreeBrowsing: boolean;
 };
 
-export type EnrichedVideo = Video & VideoMeta;
+export type EnrichedVideo = Video & VideoMeta & { inFreeBrowsing: boolean };
 
 const formatLength = (seconds: number): string => {
   const mins = Math.floor(seconds / 60);
@@ -54,20 +53,12 @@ type FragmentMetaPayload = {
   attributes: {
     person: { id: string; name: string } | null;
     country: { id: string; name: string } | null;
-    tags: Pick<Tag, 'id' | 'names'>[];
   };
 };
 
 // The public free-browsing page only lists fragments carrying this tag.
 const FREE_BROWSING_TAG = 'free browsing';
 const TAG_LANGUAGE_CODE = 'EN';
-
-const hasTag = (tags: Pick<Tag, 'names'>[], tagName: string): boolean =>
-  tags.some((tag) =>
-    tag.names.some(
-      (name) => name.languageCode === TAG_LANGUAGE_CODE && name.name.toLowerCase() === tagName.toLowerCase(),
-    ),
-  );
 
 export const videosApi = {
   async getVideos(): Promise<Video[]> {
@@ -90,10 +81,18 @@ export const videosApi = {
         personId: fragment.attributes.person?.id ?? null,
         personName: fragment.attributes.person?.name ?? null,
         country: fragment.attributes.country?.name ?? null,
-        inFreeBrowsing: hasTag(fragment.attributes.tags ?? [], FREE_BROWSING_TAG),
       });
     }
     return map;
+  },
+
+  // Guids of the videos carrying the free-browsing tag.
+  async getFreeBrowsingIds(): Promise<Set<string>> {
+    const tags = await tagsApi.getTags();
+    const tag = tags.find(({ names }) =>
+      names.some((name) => name.languageCode === TAG_LANGUAGE_CODE && name.name.toLowerCase() === FREE_BROWSING_TAG),
+    );
+    return new Set(tag?.fragments.map((fragment) => fragment.id));
   },
 
   async getCaptions(videoId: string, srclang: string): Promise<string> {
