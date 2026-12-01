@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Button, Flex, FormLabel, Input, Select, Textarea, VStack, useToast } from '@chakra-ui/react';
-import { Video, videosApi } from '../../api/videos';
+import { Button, Flex, FormLabel, Input, Link, Select, Textarea, VStack, useToast } from '@chakra-ui/react';
+import { Video, publicVideoUrl, videosApi } from '../../api/videos';
 import { languagesApi, Language } from '../../api/languages';
 import { useSaveColor } from '../../hooks/useSaveColor';
 import { VideoPlayer } from './VideoPlayer';
@@ -72,6 +72,10 @@ export function VideoForm({ video, onSave, onCancel }: { video: Video; onSave: (
   return (
     <VStack spacing={4} align="stretch">
       <VideoPlayer videoId={video.guid} />
+
+      <Link href={publicVideoUrl(video.guid)} isExternal color="blue.600" fontSize="sm" wordBreak="break-all">
+        {publicVideoUrl(video.guid)}
+      </Link>
 
       <FormLabel>Title</FormLabel>
       <Input

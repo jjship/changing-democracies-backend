@@ -54,6 +54,7 @@ services:
       NODE_ENV: development
       VITE_BACKEND_URL: ${BACKEND_URL}
       VITE_LIBRARY_ID: ${BUNNY_STREAM_LIBRARY_ID}
+      VITE_CLIENT_URL: ${CLIENT_URL}
 
   cd_photobooth:
     build:

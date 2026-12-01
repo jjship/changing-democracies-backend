@@ -35,6 +35,10 @@ const formatLength = (seconds: number): string => {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 };
 
+const CLIENT_URL = (import.meta.env.VITE_CLIENT_URL ?? '').replace(/\/+$/, '');
+
+export const publicVideoUrl = (guid: string): string => `${CLIENT_URL}/en/free-browsing?id=${guid}`;
+
 export const parseVideo = (video: BunnyVideoPayload): Video => ({
   guid: video.guid,
   title: video.title,
