@@ -1,4 +1,5 @@
 import { cdApiRequest, NotFoundError } from './cdApi';
+import { Tag } from './tags';
 
 export type Caption = {
   srclang: string;
@@ -53,17 +54,15 @@ type FragmentMetaPayload = {
   attributes: {
     person: { id: string; name: string } | null;
     country: { id: string; name: string } | null;
-    tags: FragmentTag[];
+    tags: Pick<Tag, 'id' | 'names'>[];
   };
 };
-
-type FragmentTag = { names: { languageCode: string; name: string }[] };
 
 // The public free-browsing page only lists fragments carrying this tag.
 const FREE_BROWSING_TAG = 'free browsing';
 const TAG_LANGUAGE_CODE = 'EN';
 
-const hasTag = (tags: FragmentTag[], tagName: string): boolean =>
+const hasTag = (tags: Pick<Tag, 'names'>[], tagName: string): boolean =>
   tags.some((tag) =>
     tag.names.some(
       (name) => name.languageCode === TAG_LANGUAGE_CODE && name.name.toLowerCase() === tagName.toLowerCase(),
