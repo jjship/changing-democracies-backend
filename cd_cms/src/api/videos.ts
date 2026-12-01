@@ -1,4 +1,5 @@
 import { cdApiRequest, NotFoundError } from './cdApi';
+import { tagsApi } from './tags';
 
 export type Caption = {
   srclang: string;
@@ -27,7 +28,7 @@ export type VideoMeta = {
   country: string | null;
 };
 
-export type EnrichedVideo = Video & VideoMeta;
+export type EnrichedVideo = Video & VideoMeta & { inFreeBrowsing: boolean };
 
 const formatLength = (seconds: number): string => {
   const mins = Math.floor(seconds / 60);
@@ -46,19 +47,18 @@ export const parseVideo = (video: BunnyVideoPayload): Video => ({
   captions: (video.captions ?? []).filter((caption) => !caption.srclang.endsWith('-auto')),
 });
 
+// Fragment id is the Bunny video guid.
 type FragmentMetaPayload = {
+  id: string;
   attributes: {
-    playerUrl: string;
     person: { id: string; name: string } | null;
     country: { id: string; name: string } | null;
   };
 };
 
-// playerUrl looks like https://iframe.mediadelivery.net/embed/{libraryId}/{guid}?...
-const guidFromPlayerUrl = (playerUrl: string): string | undefined => {
-  const base = playerUrl.split('?')[0] ?? '';
-  return base.split('/').pop() || undefined;
-};
+// The public free-browsing page only lists fragments carrying this tag.
+const FREE_BROWSING_TAG = 'free browsing';
+const TAG_LANGUAGE_CODE = 'EN';
 
 export const videosApi = {
   async getVideos(): Promise<Video[]> {
@@ -77,15 +77,22 @@ export const videosApi = {
     });
     const map = new Map<string, VideoMeta>();
     for (const fragment of data) {
-      const guid = guidFromPlayerUrl(fragment.attributes.playerUrl);
-      if (!guid) continue;
-      map.set(guid, {
+      map.set(fragment.id, {
         personId: fragment.attributes.person?.id ?? null,
         personName: fragment.attributes.person?.name ?? null,
         country: fragment.attributes.country?.name ?? null,
       });
     }
     return map;
+  },
+
+  // Guids of the videos carrying the free-browsing tag.
+  async getFreeBrowsingIds(): Promise<Set<string>> {
+    const tags = await tagsApi.getTags();
+    const tag = tags.find(({ names }) =>
+      names.some((name) => name.languageCode === TAG_LANGUAGE_CODE && name.name.toLowerCase() === FREE_BROWSING_TAG),
+    );
+    return new Set(tag?.fragments.map((fragment) => fragment.id));
   },
 
   async getCaptions(videoId: string, srclang: string): Promise<string> {

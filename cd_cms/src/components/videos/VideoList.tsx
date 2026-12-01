@@ -62,18 +62,22 @@ export function VideoList({
               )}
             </Box>
             <Flex gap={2} alignItems="center" flexShrink={0}>
-              <Button
-                as="a"
-                href={publicVideoUrl(video.guid)}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-              >
-                View
-              </Button>
-              <Button variant="ghost" onClick={() => copyLink(video.guid)}>
-                Copy link
-              </Button>
+              {video.inFreeBrowsing && (
+                <>
+                  <Button
+                    as="a"
+                    href={publicVideoUrl(video.guid)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="ghost"
+                  >
+                    View
+                  </Button>
+                  <Button variant="ghost" onClick={() => copyLink(video.guid)}>
+                    Copy link
+                  </Button>
+                </>
+              )}
               <Button colorScheme="blue" variant="outline" onClick={() => onEdit(video)}>
                 Edit
               </Button>
