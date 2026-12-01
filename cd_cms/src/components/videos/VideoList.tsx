@@ -1,5 +1,6 @@
-import { Box, Button, Center, Flex, Link, Spinner, Tag, Text, VStack, Wrap, WrapItem } from '@chakra-ui/react';
+import { Box, Button, Center, Flex, Spinner, Tag, Text, VStack, Wrap, WrapItem } from '@chakra-ui/react';
 import { EnrichedVideo, publicVideoUrl } from '../../api/videos';
+import { useCopyVideoLink } from '../../hooks/useCopyVideoLink';
 
 export function VideoList({
   videos,
@@ -10,6 +11,8 @@ export function VideoList({
   isLoading?: boolean;
   onEdit: (video: EnrichedVideo) => void;
 }) {
+  const copyLink = useCopyVideoLink();
+
   if (isLoading) {
     return (
       <Center py={10}>
@@ -58,10 +61,19 @@ export function VideoList({
                 </Wrap>
               )}
             </Box>
-            <Flex gap={4} alignItems="center" flexShrink={0}>
-              <Link href={publicVideoUrl(video.guid)} isExternal color="blue.600" fontSize="sm">
-                View on site
-              </Link>
+            <Flex gap={2} alignItems="center" flexShrink={0}>
+              <Button
+                as="a"
+                href={publicVideoUrl(video.guid)}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="ghost"
+              >
+                View
+              </Button>
+              <Button variant="ghost" onClick={() => copyLink(video.guid)}>
+                Copy link
+              </Button>
               <Button colorScheme="blue" variant="outline" onClick={() => onEdit(video)}>
                 Edit
               </Button>
