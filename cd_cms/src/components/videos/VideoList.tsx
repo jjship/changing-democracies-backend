@@ -1,5 +1,5 @@
 import { Box, Button, Center, Flex, Spinner, Tag, Text, VStack, Wrap, WrapItem } from '@chakra-ui/react';
-import { EnrichedVideo } from '../../api/videos';
+import { EnrichedVideo, publicVideoUrl } from '../../api/videos';
 import { useCopyVideoLink } from '../../hooks/useCopyVideoLink';
 
 export function VideoList({
@@ -62,6 +62,15 @@ export function VideoList({
               )}
             </Box>
             <Flex gap={2} alignItems="center" flexShrink={0}>
+              <Button
+                as="a"
+                href={publicVideoUrl(video.guid)}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="ghost"
+              >
+                View
+              </Button>
               <Button variant="ghost" onClick={() => copyLink(video.guid)}>
                 Copy link
               </Button>
