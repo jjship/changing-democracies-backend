@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Button, Flex, FormLabel, Input, Link, Select, Textarea, VStack, useToast } from '@chakra-ui/react';
+import { Button, Flex, FormLabel, Input, Select, Textarea, VStack, useToast } from '@chakra-ui/react';
 import { Video, publicVideoUrl, videosApi } from '../../api/videos';
 import { languagesApi, Language } from '../../api/languages';
 import { useSaveColor } from '../../hooks/useSaveColor';
+import { useCopyVideoLink } from '../../hooks/useCopyVideoLink';
 import { VideoPlayer } from './VideoPlayer';
 
 export function VideoForm({ video, onSave, onCancel }: { video: Video; onSave: () => void; onCancel: () => void }) {
@@ -14,6 +15,7 @@ export function VideoForm({ video, onSave, onCancel }: { video: Video; onSave: (
   const [captionsLoading, setCaptionsLoading] = useState(false);
   const { saveColor, markUnsaved, markSaved } = useSaveColor();
   const toast = useToast();
+  const copyLink = useCopyVideoLink();
 
   useEffect(() => {
     let ignore = false;
@@ -73,9 +75,14 @@ export function VideoForm({ video, onSave, onCancel }: { video: Video; onSave: (
     <VStack spacing={4} align="stretch">
       <VideoPlayer videoId={video.guid} />
 
-      <Link href={publicVideoUrl(video.guid)} isExternal color="blue.600" fontSize="sm" wordBreak="break-all">
-        {publicVideoUrl(video.guid)}
-      </Link>
+      <Flex gap={3}>
+        <Button as="a" href={publicVideoUrl(video.guid)} target="_blank" rel="noopener noreferrer" variant="outline">
+          View
+        </Button>
+        <Button variant="outline" onClick={() => copyLink(video.guid)}>
+          Copy link
+        </Button>
+      </Flex>
 
       <FormLabel>Title</FormLabel>
       <Input
