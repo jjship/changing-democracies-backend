@@ -20,7 +20,10 @@ async function getFragments({
     // left the Videos panel person/country filters empty.
     .leftJoinAndSelect('fragment.person', 'person')
     .leftJoinAndSelect('person.country', 'country')
-    .leftJoinAndSelect('country.names', 'countryNames');
+    .leftJoinAndSelect('country.names', 'countryNames')
+    .leftJoinAndSelect('fragment.tags', 'tags')
+    .leftJoinAndSelect('tags.names', 'tagNames')
+    .leftJoinAndSelect('tagNames.language', 'tagNamesLanguage');
 
   if (personIds && personIds.length > 0) {
     queryBuilder.andWhere('person.id IN (:...personIds)', { personIds });

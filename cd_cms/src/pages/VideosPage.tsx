@@ -4,7 +4,7 @@ import { EnrichedVideo, VideoMeta, videosApi } from '../api/videos';
 import { VideoList } from '../components/videos/VideoList';
 import { VideoForm } from '../components/videos/VideoForm';
 
-const EMPTY_META: VideoMeta = { personId: null, personName: null, country: null };
+const EMPTY_META: VideoMeta = { personId: null, personName: null, country: null, inFreeBrowsing: false };
 
 export function VideosPage() {
   const [videos, setVideos] = useState<EnrichedVideo[]>([]);

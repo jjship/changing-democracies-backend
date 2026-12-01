@@ -25,6 +25,7 @@ export type VideoMeta = {
   personId: string | null;
   personName: string | null;
   country: string | null;
+  inFreeBrowsing: boolean;
 };
 
 export type EnrichedVideo = Video & VideoMeta;
@@ -51,8 +52,13 @@ type FragmentMetaPayload = {
     playerUrl: string;
     person: { id: string; name: string } | null;
     country: { id: string; name: string } | null;
+    tags: { names: { languageCode: string; name: string }[] }[];
   };
 };
+
+// The public free-browsing page only lists fragments carrying this tag.
+const isFreeBrowsingTag = (tag: FragmentMetaPayload['attributes']['tags'][number]): boolean =>
+  tag.names.some((name) => name.languageCode === 'EN' && name.name.toLowerCase() === 'free browsing');
 
 // playerUrl looks like https://iframe.mediadelivery.net/embed/{libraryId}/{guid}?...
 const guidFromPlayerUrl = (playerUrl: string): string | undefined => {
@@ -83,6 +89,7 @@ export const videosApi = {
         personId: fragment.attributes.person?.id ?? null,
         personName: fragment.attributes.person?.name ?? null,
         country: fragment.attributes.country?.name ?? null,
+        inFreeBrowsing: (fragment.attributes.tags ?? []).some(isFreeBrowsingTag),
       });
     }
     return map;

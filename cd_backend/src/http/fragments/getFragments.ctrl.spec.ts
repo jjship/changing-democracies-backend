@@ -3,6 +3,9 @@ import { expect } from 'chai';
 import { setupTestApp } from '../../spec/testApp';
 import { testDb } from '../../spec/testDb';
 import { ENV } from '../../env';
+import { getDbConnection } from '../../db/db';
+import { FragmentEntity } from '../../db/entities/Fragment';
+import { TagEntity } from '../../db/entities/Tag';
 
 describe('GET /fragments', () => {
   it('should return all fragments from db', async () => {
@@ -102,6 +105,34 @@ describe('GET /fragments', () => {
     const byId = Object.fromEntries(res.json().data.map((item: any) => [item.id, item.attributes.person]));
     expect(byId[guid1]).to.deep.equal({ id: personIds[0], name: 'Linked Person' });
     expect(byId[guid2]).to.equal(null);
+  });
+
+  it('should include the linked tags', async () => {
+    const testApp = await setupTestApp();
+    const authToken = await testApp.createAuthToken();
+
+    const guid1 = uuid4();
+    const guid2 = uuid4();
+    await testDb.saveTestFragments([
+      { guid: guid1, title: 'Has Tag', length: 1 },
+      { guid: guid2, title: 'No Tag', length: 2 },
+    ]);
+    await testDb.saveTestLanguages([{ name: 'English', code: 'EN' }]);
+    await testDb.saveTestTags([{ name: 'free browsing' }]);
+
+    const dbConnection = getDbConnection();
+    const [tag] = await dbConnection.getRepository(TagEntity).find();
+    await dbConnection.getRepository(FragmentEntity).save({ id: guid1, tags: [tag] });
+
+    const res = await testApp
+      .request()
+      .get('/fragments')
+      .headers({ Authorization: `Bearer ${authToken}` })
+      .end();
+
+    const byId = Object.fromEntries(res.json().data.map((item: any) => [item.id, item.attributes.tags]));
+    expect(byId[guid1]).to.deep.equal([{ id: tag.id, names: [{ languageCode: 'EN', name: 'free browsing' }] }]);
+    expect(byId[guid2]).to.deep.equal([]);
   });
 
   it('should filter fragments by person', async () => {
