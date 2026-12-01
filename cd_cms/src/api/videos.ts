@@ -35,6 +35,9 @@ const formatLength = (seconds: number): string => {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 };
 
+export const publicVideoUrl = (guid: string): string =>
+  `https://www.changingdemocracies.eu/en/free-browsing?id=${guid}`;
+
 export const parseVideo = (video: BunnyVideoPayload): Video => ({
   guid: video.guid,
   title: video.title,

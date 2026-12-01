@@ -1,5 +1,5 @@
-import { Box, Button, Center, Flex, Spinner, Tag, Text, VStack, Wrap, WrapItem } from '@chakra-ui/react';
-import { EnrichedVideo } from '../../api/videos';
+import { Box, Button, Center, Flex, Link, Spinner, Tag, Text, VStack, Wrap, WrapItem } from '@chakra-ui/react';
+import { EnrichedVideo, publicVideoUrl } from '../../api/videos';
 
 export function VideoList({
   videos,
@@ -58,9 +58,14 @@ export function VideoList({
                 </Wrap>
               )}
             </Box>
-            <Button colorScheme="blue" variant="outline" onClick={() => onEdit(video)}>
-              Edit
-            </Button>
+            <Flex gap={4} alignItems="center" flexShrink={0}>
+              <Link href={publicVideoUrl(video.guid)} isExternal color="blue.600" fontSize="sm">
+                View on site
+              </Link>
+              <Button colorScheme="blue" variant="outline" onClick={() => onEdit(video)}>
+                Edit
+              </Button>
+            </Flex>
           </Flex>
         );
       })}
