@@ -52,4 +52,4 @@ const parseVideoToFragment = (video: BunnyVideo) => {
 const getThumbnailUrl = (filmId: string) => `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${filmId}/thumbnail.jpg`;
 
 const getPlayerUrl = (filmId: string) =>
-  `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${filmId}`;
+  `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${filmId}`;

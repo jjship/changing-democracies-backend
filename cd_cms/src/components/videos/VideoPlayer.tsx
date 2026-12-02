@@ -6,7 +6,7 @@ export function VideoPlayer({ videoId }: { videoId: string }) {
   return (
     <AspectRatio ratio={16 / 9} mb={4} borderRadius="md" overflow="hidden">
       <iframe
-        src={`https://iframe.mediadelivery.net/embed/${libraryId}/${videoId}?autoplay=false`}
+        src={`https://player.mediadelivery.net/embed/${libraryId}/${videoId}?autoplay=false`}
         loading="lazy"
         title="Video preview"
         allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"

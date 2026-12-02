@@ -69,4 +69,4 @@ function parseTags(
 const getThumbnail = (filmId: string) => `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${filmId}/thumbnail.jpg`;
 
 const getFilmUrl = (filmId: string) =>
-  `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${filmId}?autoplay=false`;
+  `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${filmId}?autoplay=false`;

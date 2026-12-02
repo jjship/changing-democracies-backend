@@ -41,7 +41,7 @@ describe('GET /fragments', () => {
         attributes: {
           title: 'First Title',
           durationSec: 1,
-          playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid1}`,
+          playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid1}`,
           thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${guid1}/thumbnail.jpg`,
           person: null,
           tags: [],
@@ -55,7 +55,7 @@ describe('GET /fragments', () => {
         attributes: {
           title: 'Second Title',
           durationSec: 2,
-          playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid2}`,
+          playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid2}`,
           thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${guid2}/thumbnail.jpg`,
           person: null,
           tags: [],
@@ -69,7 +69,7 @@ describe('GET /fragments', () => {
         attributes: {
           title: 'Third Title',
           durationSec: 3,
-          playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid3}`,
+          playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid3}`,
           thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${guid3}/thumbnail.jpg`,
           person: null,
           tags: [],
@@ -142,7 +142,7 @@ describe('GET /fragments', () => {
         attributes: {
           title: 'First Title',
           durationSec: 1,
-          playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid1}`,
+          playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid1}`,
           thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${guid1}/thumbnail.jpg`,
           person: { name: 'Person A', id: personIds[0] },
           tags: [],
@@ -156,7 +156,7 @@ describe('GET /fragments', () => {
         attributes: {
           title: 'Third Title',
           durationSec: 3,
-          playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid3}`,
+          playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid3}`,
           thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${guid3}/thumbnail.jpg`,
           person: { name: 'Person A', id: personIds[0] },
           tags: [],

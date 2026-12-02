@@ -55,7 +55,7 @@ suite('serializeFilmsCollection', () => {
           guid: '123',
           length: 120,
           person: 'Lisbeth Ruiz Sanchez',
-          playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/123?autoplay=false`,
+          playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/123?autoplay=false`,
           tags: ['tag1', 'tag2'],
           thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/123/thumbnail.jpg`,
           title: 'CD_BELGIUM_Lisbeth Ruiz Sanchez_Quote 1.mp4',
