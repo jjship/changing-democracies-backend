@@ -130,7 +130,7 @@ describe('GET /client-narratives', async () => {
           names: [{ languageCode: 'EN', name: 'United States' }],
         },
         otherPaths: [],
-        playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid1}`,
+        playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid1}`,
         thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${guid1}/thumbnail.jpg`,
       },
       {
@@ -144,7 +144,7 @@ describe('GET /client-narratives', async () => {
           names: [{ languageCode: 'EN', name: 'United States' }],
         },
         otherPaths: [],
-        playerUrl: `https://iframe.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid2}`,
+        playerUrl: `https://player.mediadelivery.net/embed/${ENV.BUNNY_STREAM_LIBRARY_ID}/${guid2}`,
         thumbnailUrl: `https://${ENV.BUNNY_STREAM_PULL_ZONE}.b-cdn.net/${guid2}/thumbnail.jpg`,
       },
     ];
